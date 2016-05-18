@@ -7,10 +7,10 @@ Images uploaded by the user do not get stored in the usual way eZ Publish stores
 ##The datatype
 The eZ Publish datatype is called 'dam_images'. It is responsible to store the references to the images on the image server -- it is not storing the images locally. The datatype stores those references in an associated array:
 
-array(
-  'standard' => '/link/to/image.jpg',
-  'square' => '/link/to/square_image.jpg',
-)
+`array(`
+  `'standard' => '/link/to/image.jpg',`
+  `'square' => '/link/to/square_image.jpg',`
+`)`
 
 The array key is the ratio identifier 'standard' or 'square'. So a single attribute instance is able to store multiple images (that's different to the eZ Publish standard image datatype). Do not confuse 'ratio' with image aliases. Because each ratio has one original image the user uploads - and for each ratio image you can have multiple image aliases.
 This associated array gets serialized and stored in the 'data_text' field in the database.
@@ -57,3 +57,7 @@ eZ Publish allows to develop custom upload handlers. That handler is used in var
 ##Settings
 All settings have inline documentation, have a look here:
 https://github.com/mugoweb/mugo_dam/blob/master/settings/mugo_dam.ini
+
+##Data migration
+The extension contains a migration script "MugoMigrateImages" to move images from the standard ezp attribute to the new datatype attribute. That script is written as a 'Mugo Task' and you would need to [mugo_queue](https://github.com/mugoweb/mugo_queue) extension to execute it.
+You need to edit that script to specify the mapping of old to new attributes.
